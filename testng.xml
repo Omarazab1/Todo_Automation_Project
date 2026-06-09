@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="QACart ToDo App Test Suite" parallel="methods" thread-count="2">
+
+    <listeners>
+    </listeners>
+
+    <test name="E2E Regression Tests">
+        <classes>
+            <class name="com.todo.qacart.testcases.TodoTest"/>
+        </classes>
+    </test>
+</suite>
