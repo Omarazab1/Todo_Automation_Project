@@ -1,6 +1,7 @@
 package com.todo.qacart.pages;
 
 import com.todo.qacart.base.BasePage;
+import com.todo.qacart.utils.ConfigReader;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 public class TodoPage extends BasePage {
@@ -18,7 +19,10 @@ public class TodoPage extends BasePage {
     public boolean isWelcomeMessageDisplayed() {
         return wait.until(driver -> driver.findElement(welcomeMessage).isDisplayed());
     }
-
+    public TodoPage load(){
+        driver.get(ConfigReader.getProperty("url") + "/todo/new");
+        return this;
+    }
     public TodoPage addTask(String taskName) {
         click(plusButton);
         type(todoInput, taskName);

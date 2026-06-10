@@ -30,16 +30,14 @@ public class RegisterApi {
                 .when()
                 .post(EndPoints.API_REGISTER_ENDPOINT)
                 .then()
-                .log().all() // كافية جداً لطباعة كل شيء
+                .log().all()
                 .extract().response();
-
         if (response.statusCode() != 201) {
             System.out.println("Registration Failed! Status Code: " + response.statusCode());
             System.out.println("Response Body: " + response.asString());
             throw new RuntimeException("Registration Failed due to unstable environment or invalid payload");
         }
 
-        // سحب البيانات بأمان
         cookies = response.detailedCookies().asList();
         accessToken = response.path("access_token");
         userID = response.path("userID");

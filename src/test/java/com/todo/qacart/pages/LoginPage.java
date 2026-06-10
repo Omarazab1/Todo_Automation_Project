@@ -1,6 +1,8 @@
 package com.todo.qacart.pages;
 
 import com.todo.qacart.base.BasePage;
+import com.todo.qacart.utils.ConfigReader;
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -17,7 +19,11 @@ public class LoginPage extends BasePage {
     }
 
 
-
+    @Step
+    public LoginPage load(){
+        driver.get(ConfigReader.getProperty("url") + "/login");
+        return this;
+    }
     public RegisterPage navigateToRegisterPage() {
         click(signupLink);
         return new RegisterPage(driver);
