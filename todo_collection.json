@@ -1,0 +1,289 @@
+{
+  "info": {
+    "_postman_id": "22a38436-a143-4f08-96bf-4fb7fb71738a",
+    "name": "Todo_QACart_Project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "28638438"
+  },
+  "item": [
+    {
+      "name": "register",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code should be 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "pm.test(\"first name should be correct\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    const accessToken = jsonData.access_token;",
+              "    pm.environment.set(\"accessToken\", accessToken);",
+              "    const firstName = pm.environment.get(\"firstName\");",
+              "    pm.expect(jsonData.firstName).to.eql(firstName);",
+              "});",
+              "",
+              "// Visualization Script",
+              "pm.test(\"Status code should be 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "pm.test(\"first name should be correct\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    const accessToken = jsonData.access_token;",
+              "    pm.environment.set(\"accessToken\", accessToken);",
+              "    const firstName = pm.environment.get(\"firstName\");",
+              "    pm.expect(jsonData.firstName).to.eql(firstName);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "const firstName =pm.variables.replaceIn('{{$randomFirstName}}')\r",
+              "pm.environment.set(\"firstName\", firstName);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"{{$randomEmail}}\",\r\n    \"password\": \"azab1212\",\r\n    \"firstName\":\"{{firstName}}\",\r\n    \"lastName\": \"{{$randomLastName}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://todo.qacart.com/api/v1/users/register",
+          "protocol": "https",
+          "host": [
+            "todo",
+            "qacart",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "users",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create_Todo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Add Todo is correct\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    const Id = jsonData._id;\r",
+              "    pm.environment.set(\"ItemId\", Id);\r",
+              "    const item = jsonData.item;\r",
+              "    pm.environment.set(\"TodoItem\", item);\r",
+              "    pm.expect(jsonData.item).to.eql(item);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"item\" : \"Good Morning\",\r\n    \"isCompleted\" : false\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://todo.qacart.com/api/v1/tasks",
+          "protocol": "https",
+          "host": [
+            "todo",
+            "qacart",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Mark Todo as Completed",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Mark Todo as Completed Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "pm.test(\"Mark Todo as Completed is Correct\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.isCompleted).to.eql(true);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "packages": {},
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"item\" : \"Good Bye\" ,\r\n    \"isCompleted\" : true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://todo.qacart.com/api/v1/tasks/{{ItemId}}",
+          "protocol": "https",
+          "host": [
+            "todo",
+            "qacart",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "tasks",
+            "{{ItemId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Todo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Delete Todo Status code should be 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://todo.qacart.com/api/v1/tasks/{{ItemId}}",
+          "protocol": "https",
+          "host": [
+            "todo",
+            "qacart",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "tasks",
+            "{{ItemId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
